@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>J.A.R.V.I.S. — Command Center</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="dotgrid"></div>
+
+<header class="topbar">
+  <div class="logo">J.A.R.V.I.S.<small>Just A Rather Very Intelligent System</small></div>
+  <div class="clockbox"><b id="clock">—</b><br><span id="dateline">—</span></div>
+  <nav class="tabs" id="tabs"></nav>
+  <div class="status-pill"><i></i> ALL SYSTEMS OPERATIONAL</div>
+  <div class="commander"><div class="av">EM</div><div class="who">Commander<b>Ethan Morales</b></div></div>
+</header>
+
+<main class="layout">
+  <!-- LEFT -->
+  <div class="col">
+    <section class="panel">
+      <h3>System Overview</h3>
+      <div class="gauge-row">
+        <div class="gauge">
+          <svg width="104" height="104" viewBox="0 0 104 104">
+            <circle cx="52" cy="52" r="44" fill="none" stroke="#14233f" stroke-width="9"/>
+            <circle id="gaugeArc" cx="52" cy="52" r="44" fill="none" stroke="#3ec6f5" stroke-width="9" stroke-linecap="round" stroke-dasharray="276.5" stroke-dashoffset="276.5"/>
+          </svg>
+          <div class="gv" id="gaugeVal">—</div>
+        </div>
+        <div class="ov-stats" id="ovStats"></div>
+      </div>
+      <p style="color:var(--muted); font-size:12.5px; line-height:1.6; margin-top:12px;" id="healthNote"></p>
+    </section>
+
+    <section class="panel">
+      <h3>Connected Services</h3>
+      <div id="services"></div>
+    </section>
+
+    <section class="panel">
+      <h3>Upcoming Schedule</h3>
+      <div id="schedule"></div>
+    </section>
+
+    <section class="panel">
+      <h3>Important Alerts</h3>
+      <div id="alerts"></div>
+    </section>
+  </div>
+
+  <!-- CENTER -->
+  <div class="col center-col">
+    <section class="panel core-panel" id="corePanel">
+      <div class="core-sub">Network Core</div>
+      <div class="core-title">COMMAND <span>CENTER</span></div>
+      <div class="orb-wrap"><canvas id="orb" width="430" height="300"></canvas></div>
+      <div class="diag" id="diag"></div>
+    </section>
+
+    <section id="sectorPanel" class="hidden">
+      <div class="panel">
+        <div class="sector-head"><h2 id="secName"></h2><span class="badge" id="secStatus"></span><span class="kind" id="secKind"></span></div>
+        <p class="sector-headline" id="secHeadline"></p>
+        <div class="sector-kpis" id="secKpis"></div>
+        <ul class="sector-points" id="secPoints"></ul>
+        <div class="sector-decision"><b>Open decision</b><span id="secDecision"></span></div>
+      </div>
+    </section>
+
+    <div class="kpi-strip" id="kpiStrip"></div>
+
+    <section class="panel">
+      <h3>Transmission Log</h3>
+      <div id="feed"></div>
+    </section>
+  </div>
+
+  <!-- RIGHT -->
+  <div class="col">
+    <section class="panel">
+      <h3>Current Operations</h3>
+      <div id="operations"></div>
+    </section>
+
+    <section class="panel">
+      <h3>Needs You <span class="count" id="needCount"></span></h3>
+      <div id="needs"></div>
+      <p style="color:var(--muted); font-size:12px; line-height:1.55;">Decisions are confirmed with JARVIS in chat — these buttons mark your intent here so nothing gets lost.</p>
+    </section>
+
+    <section class="panel">
+      <h3>Quick Actions</h3>
+      <div class="qa-grid" id="quickActions"></div>
+    </section>
+
+    <section class="panel emergency">
+      <h3>Emergency</h3>
+      <button class="stop-btn" id="stopBtn">■ Emergency Stop</button>
+      <p style="color:var(--muted); font-size:12px; line-height:1.55; margin-top:10px;">Halts this console display. Real operations are stopped by telling JARVIS in chat.</p>
+    </section>
+  </div>
+</main>
+
+<div class="voicebar">
+  <div class="voice-status">
+    <span class="vchip on">Listening</span><span class="vchip">Thinking</span><span class="vchip">Planning</span><span class="vchip">Executing</span>
+  </div>
+  <canvas id="wave" width="520" height="42"></canvas>
+  <div class="talk">Say <b>"Hey Jarvis"</b> — or just open the chat. I'm already on it.</div>
+</div>
+
+<footer class="osbar">
+  <div><b>JARVIS OS</b> · Command Center v2 · GitHub Edition</div>
+  <div id="updatedLine"></div>
+  <div>Network: <b>Secure</b> · Data: <b>Live snapshot</b></div>
+</footer>
+
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
